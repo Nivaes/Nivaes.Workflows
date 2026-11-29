@@ -26,11 +26,11 @@ jobs:
       run: echo "$GITHUB_CONTEXT"
 
     - name: release
-      if: github.event.action == 'released'
+      if: github.event.release.prerelease == 'false'
       run: echo Release
 
     - name: prereleased
-      if: github.event.action == 'prereleased'
+      if: github.event.release.prerelease == 'true'
       run: echo Prereleased
 
     - name: Checkout
@@ -49,10 +49,11 @@ jobs:
         echo "Tag: ${{ github.event.release.ref }}"
 
     - name: Get Version
-      uses: nivaes/version-pack@v3
+      uses: nivaes/version-pack@v4
       id: version_pack
       with:
         version: ${{ github.ref_name }}
+        prerelease: ${{ github.event.release.prerelease }}
         
     - name: Restore Dependencies
       run: |
