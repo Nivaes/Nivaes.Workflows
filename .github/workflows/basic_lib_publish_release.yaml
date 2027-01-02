@@ -49,7 +49,7 @@ jobs:
         echo "Tag: ${{ github.event.release.ref }}"
 
     - name: Get Version
-      uses: nivaes/version-pack@v4
+      uses: nivaes/version-pack@v5
       id: version_pack
       with:
         version: ${{ github.ref_name }}
